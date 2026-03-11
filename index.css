@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-900 text-white overflow-hidden select-none;
+    font-family: var(--font-sans);
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/10 backdrop-blur-md border border-white/20 shadow-xl;
+  }
+  
+  .text-glow {
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out forwards;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes sparkle {
+  0%, 100% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1); opacity: 0.8; }
+}
+
+@keyframes skyShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes cloudMove {
+  0% { transform: translateX(-400px); }
+  100% { transform: translateX(calc(100vw + 400px)); }
+}
+
+/* Game specific styles */
+.game-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: #bae6fd;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.bg-animated {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(-45deg, #7dd3fc, #38bdf8, #f0abfc, #bae6fd);
+  background-size: 400% 400%;
+  animation: skyShift 20s ease infinite;
+  z-index: 0;
+}
+
+.cloud {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  filter: blur(15px);
+  opacity: 0.8;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cloud::before, .cloud::after {
+  content: '';
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+}
+
+.cloud::before {
+  width: 70%;
+  height: 120%;
+  top: -40%;
+  left: 15%;
+}
+
+.cloud::after {
+  width: 60%;
+  height: 100%;
+  top: -20%;
+  right: 10%;
+}
+
+.sun-glow {
+  position: absolute;
+  top: -10%;
+  right: -10%;
+  width: 40vw;
+  height: 40vw;
+  background: radial-gradient(circle, rgba(255, 253, 208, 0.4) 0%, rgba(255, 223, 0, 0.1) 50%, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+  z-index: 1;
+  animation: pulse 8s ease-in-out infinite;
+}
+
+.sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2;
+  animation: sparkle 3s ease-in-out infinite;
+  box-shadow: 0 0 10px white;
+}
+
+.basket {
+  position: absolute;
+  z-index: 10;
+}
+
+.falling-object {
+  position: absolute;
+  pointer-events: none;
+  z-index: 5;
+}
+
